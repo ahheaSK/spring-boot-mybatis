@@ -1,3 +1,10 @@
 spring:
   application:
     name: spring-mybatis
+  datasource:
+    url: jdbc:postgresql://localhost:5434/spring-mybatis
+    username: phoneshop_night
+    password: phoneshop123
+    hikari:
+      # Fail at startup if DB is unreachable or credentials are wrong (1 = fail after 1 ms)
+      initialization-fail-timeout: 1
