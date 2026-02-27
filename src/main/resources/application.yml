@@ -11,3 +11,6 @@ spring:
   liquibase:
     change-log: classpath:/db/changelog/db.changelog-master.yaml
     enabled: true
+  mybatis:
+    mapper-locations: classpath*:com/example/spring_mybatis/mapper/**/*.xml
+#    type-aliases-package: com.example.spring_mybatis.entity
