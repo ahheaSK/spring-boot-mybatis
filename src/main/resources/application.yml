@@ -8,3 +8,6 @@ spring:
     hikari:
       # Fail at startup if DB is unreachable or credentials are wrong (1 = fail after 1 ms)
       initialization-fail-timeout: 1
+  liquibase:
+    change-log: classpath:/db/changelog/db.changelog-master.yaml
+    enabled: true
