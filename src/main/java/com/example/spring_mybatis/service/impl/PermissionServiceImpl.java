@@ -4,6 +4,7 @@ import com.example.spring_mybatis.dto.request.PermissionRequest;
 import com.example.spring_mybatis.dto.response.PermissionResponse;
 import com.example.spring_mybatis.entity.Permission;
 import com.example.spring_mybatis.mapper.PermissionMapper;
+import com.example.spring_mybatis.mapper.dto.PermissionDtoMapper;
 import com.example.spring_mybatis.service.PermissionService;
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -14,15 +15,12 @@ import org.springframework.stereotype.Service;
 public class PermissionServiceImpl implements PermissionService {
 
     private final PermissionMapper permissionMapper;
+    private final PermissionDtoMapper permissionDtoMapper;
 
     @Override
     public Long create(PermissionRequest request) {
-        Permission enitty = new Permission();
-        enitty.setCode(request.getCode());
-        enitty.setName(request.getName());
-        enitty.setDescription(request.getDescription());
-        int insert = permissionMapper.insert(enitty);
-        System.out.println(insert);
+        Permission entity = permissionDtoMapper.toEntity(request);
+        int insert = permissionMapper.insert(entity);
         return (long) insert;
     }
 
